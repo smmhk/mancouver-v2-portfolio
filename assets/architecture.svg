@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="title">
+<title id="title">Mancouver V2 preview and development architecture</title>
+<rect width="900" height="340" rx="24" fill="#FAF5EA"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#1C252C">
+<rect x="242" y="22" width="416" height="87" rx="20" fill="#1D5A88"/>
+<text x="450" y="57" font-size="24" fill="white" font-weight="bold">Mancouver web app</text>
+<text x="450" y="86" font-size="20" fill="#FFFFFF">Next.js · React · TypeScript</text>
+<path d="M375 109V133H188V198" fill="none" stroke="#1A4E3B" stroke-width="3"/>
+<path d="M525 109V133H622V133M468 198V133H770V198" fill="none" stroke="#C23F17" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="58" y="149" width="260" height="36" rx="18" fill="#E2EB4F"/>
+<rect x="431" y="149" width="380" height="36" rx="18" fill="#D4E5F0"/>
+<g font-size="19" font-weight="bold"><text x="188" y="174">Tested preview</text><text x="621" y="174" fill="#1D5A88">Dev integration in progress</text></g>
+<path d="M180 197h16l-8 10z" fill="#1A4E3B"/><path d="M460 197h16l-8 10zM762 197h16l-8 10z" fill="#C23F17"/>
+<g fill="white" stroke-width="2"><rect x="24" y="209" width="326" height="104" rx="17" stroke="#1A4E3B"/><rect x="366" y="209" width="221" height="104" rx="17" stroke="#C23F17"/><rect x="603" y="209" width="273" height="104" rx="17" stroke="#C23F17"/></g>
+<g font-weight="bold" font-size="22"><text x="187" y="253">Sample data</text><text x="476" y="253">Supabase Auth</text><text x="739" y="253">PostgreSQL</text></g>
+<g font-size="18"><text x="187" y="284">Simulated club activity</text><text x="476" y="284">Player sign-in</text><text x="739" y="284">Sessions and rosters</text></g></g></svg>

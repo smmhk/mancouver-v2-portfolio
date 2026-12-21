@@ -1,87 +1,119 @@
+<a id="top"></a>
+
+![Baekseol leaps for a tennis ball on a Vancouver court framed by mountains and maple leaves.](assets/mancouver_official_signature.webp)
+
 # 🎾 Mancouver V2
 
-**A tennis app for Vancouver players who want to turn “Who’s free on Saturday?” into a game.**
+**Less Coordination. More Connection. More Tennis.**
 
-Built by [Mandy Shin](https://github.com/smmhk) · Product design, full-stack development, and testing  
-**Pre-beta** · December 21, 2026
+A tennis club app for Vancouver friends. It starts with a familiar question: *“Who’s free on Saturday?”*
 
-> **Where the development happens**  
-> I build Mancouver V2 in a separate private GitHub repository. That’s where I maintain the application code, database migrations, automated tests, and pull request history.  
->
-> This public portfolio documents the project. The commits you see here reflect updates to this write-up. You can follow a game from invitation to confirmed lineup, explore three engineering decisions, and review my latest preview test results.
+📍 Vancouver, BC · 🌱 Pre-beta · 🗓️ December 21, 2026  
+**Designed by Me, Built with AI.** — [Mandy Shin](https://github.com/smmhk)
 
-**Working today** · Players can plan and join games in an integrated preview using sample data.  
-**In progress** · Connecting the core flows to the development database and checking access for different club roles.  
-**Next** · Invite local players to organize a game without my help.
+> **🔐 About this repository**  
+> This portfolio walks through the product and the engineering decisions behind it. I keep the app code, migrations, pull requests, and test logs in a separate private repository.
 
-[Player experience](#how-a-game-comes-together) · [Development notes](#development-notes) · [Test results](#preview-test-results) · [Beta plan](#what-ill-test-with-players)
+[🤖 AI-enabled development](#ai-development) · [🎾 Game walkthrough](#saturday) · [🛠️ Under the hood](#engineering) · [🧪 Test results](#tests) · [🌱 Beta plans](#beta)
 
-## Why I’m building it
+## 👋 Why I built it
 
-I play tennis in Vancouver. When someone asks about a weekend game in a group chat, it’s easy to lose track of who’s interested, who’s committed, and whether there’s still room. For someone new to the group, asking “Can I join?” can feel like the hardest part.
+I play tennis in Vancouver. If you’ve ever scrolled back through a group chat to figure out whether “sounds good!” meant *maybe* or *count me in*, you know the problem.
 
-I’m building Mancouver so players can see where they fit in and make plans without having to start a conversation with the entire group.
+For someone new to the group, even asking “Is there room for me?” can feel awkward. I want players to see an open spot and feel welcome to take it.
 
-## How a game comes together
+<a id="ai-development"></a>
 
-Imagine you have Saturday morning free and want to play doubles.
+## 🤖 AI-Enabled Development
 
-| Step | What you do | What the group sees |
-| --- | --- | --- |
-| Find players | Check **Who’s Free?** and propose a game. | A tentative plan that others can respond to. |
-| Make a plan | Tap **I’m down** and vote on a time and court. | Who’s interested while the details are still open. |
-| Confirm | The organizer confirms the session. | The agreed time, court, and remaining spots. |
-| Fill a spot | Join a confirmed game with room for one more. | An updated roster. A full session can use a waitlist. |
-| Play again | Choose **Run It Back** after the game. | A new invitation for another round. |
+With V2, I made AI part of the development process from the first design question through the final review. I set the product rules, decide what counts as evidence, and approve each merge.
 
-## Development notes
-
-I use **Next.js, React, and TypeScript** for the web app, **Supabase Auth and PostgreSQL** for identity and data, and **Node.js and Playwright** for automated checks.
-
-### 1. Does “I’m down” reserve a spot?
-
-During planning, tapping **I’m down** signals interest. In a confirmed game, the same tap takes an available spot. That’s a meaningful difference for someone who’s still figuring out their weekend.
-
-I kept the conversational label and added a short explanation beside the action, with distinct descriptions for screen readers. During the beta, I’ll ask players what they expect to happen before they tap. If they hesitate, I’ll try separate labels.
-
-### 2. What happens when two people want the last spot?
-
-A doubles game has three players. Two more see the open spot and try to join at once. Both screens can be up to date when the players tap.
-
-I tested competing requests through separate database connections. I checked that only one player could claim the fourth spot. I also treat visibility as a separate decision. An open spot in an invite-only game should stay hidden from anyone outside the invitation list, including on maps and in availability counts.
-
-### 3. Can a player get a draft back?
-
-During review, I found two ways players could lose work. A Lounge post could fail to save, and a player planning a meetup could navigate away mid-draft. I updated the preview to keep the post available for editing after a failed save and added a navigation warning for unfinished meetup drafts.
-
-One case is still open for database integration. If the server saves a post but the browser misses the confirmation, how can a player retry without posting twice?
-
-### How I use AI
-
-I use AI coding assistants to draft changes, propose edge cases, and review implementations independently. I define the expected behavior and decide which changes to accept. For the draft fixes, I used regression tests to check the revised preview and compared the merged files with the build I tested on Windows.
-
-## Preview test results
-
-I merged the integrated club preview into the private development repository in December 2026. These results cover that **sample-data build**.
-
-| Check | Result | What I checked |
-| --- | --- | --- |
-| Node.js tests | **683 / 683 passed** | Automated checks for application behavior |
-| Selected Playwright scenarios | **55 / 55 passed** | Browser interactions across two runs, including one retest |
-| Post-merge comparison | **147 / 147 matched** | Source files on the private repository’s main branch matched the Windows test package |
-
-These are results from my development runs. The test suite and logs stay in the private repository. End-to-end validation with the development database and usability testing with local players are the next milestones.
-
-## What I’ll test with players
-
-I plan to invite a small group of Vancouver players to organize real games. I’ll start by giving them a goal and watching where they get stuck before offering help.
-
-- **Clarity** — Can a first-time player tell whether they’ve expressed interest or secured a spot?
-- **Coordination** — Can a group agree on a time and court without moving back to the group chat?
-- **Repeat use** — Does someone return to organize the next game without a reminder from me?
-
-| Target window | Milestone |
+| Stage | How we work |
 | --- | --- |
-| December 2026 | Finish the first beta build and check the core flow against the development database. |
-| January–February 2027 | Run a closed beta, observe real games, and simplify the steps that cause confusion. |
-| March 2027 | Aim for a wider Vancouver launch if players can organize games independently and the core checks pass. |
+| Product design | I define the player experience. I ask ChatGPT to challenge assumptions, like who should see an open spot in a private game. |
+| Implementation | Codex turns an approved flow into UI, server code, and tests. Database changes require a separate decision. |
+| Independent review | I ask a separate AI reviewer to look for ways the implementation could break, then check the findings against code or a reproducible example. |
+| Automated testing | I run the Windows checks. Node.js tests cover business rules, Playwright exercises player interactions, and isolated PostgreSQL tests cover competing requests. |
+| Approval | I review failures and retests before accepting a change. Connecting the app to a live environment requires separate approval. |
+| Learning | I explain key decisions and failure modes in my own words, then check my explanation against the implementation. |
+| Measuring impact | I track what was automated, which defects review caught, and how we verified each fix. I haven’t measured time savings yet. |
+
+### Case study · A disappearing draft after 681 passing tests
+
+**The problem.** Imagine typing “Anyone up for doubles?” in the Tennis Lounge. Another player posts first. Your note is now based on an older version of the discussion, so the app rejects it. In the AI-assisted preview, the form cleared your text before it knew whether the save had succeeded.
+
+**How we found it.** All 681 Node.js tests and 43 selected browser scenarios had passed in R5.1. An independent AI reviewer reproduced the rejected write in the test model. Reading the UI code revealed why the player could lose the draft. We held the merge.
+
+**What changed.** In R5.2, the editor keeps the draft available to the same authorized player after a rejected save. The player can review the text and retry against the latest discussion. Losing access clears the view.
+
+**How we verified it.** The reviewer repeated the conflict in the sample-data preview. The outdated write was rejected, the draft survived, and a manual retry created exactly one post. After I approved the merge, a comparison confirmed that all 147 source files matched the tested Windows package.
+
+> **One case is still open.** What if the save succeeds but the browser never receives the confirmation? A manual retry could post the same note twice. Before live integration, I want to verify that the server can recognize a repeat submission.
+
+[See the R5.2 test results](#tests)
+
+<a id="saturday"></a>
+
+## ☀️ A Saturday doubles game
+
+Three friends want to play doubles. You’re free Saturday morning. Here’s how you become the fourth player in the **sample-data preview**.
+
+| | Your Saturday | What changes |
+| --- | --- | --- |
+| 🔍 | **Who’s Free?** | Check who’s free and find a time that works. |
+| 🙋 | **I’m down** | Signal interest while the group votes on a time and court. |
+| 📍 | **Game confirmed** | The organizer confirms the time and court. You see three players and one open spot. |
+| 🎟️ | **One spot left** | Tap **I’m down** to claim the fourth spot. If someone beats you to it, join the waitlist. |
+| 🔁 | **Run It Back** | Invite the group to play again. |
+
+> 🐾 **A tiny button with a big job**  
+> “I’m down” means *I’m interested* during planning and *save me a spot* once a game is confirmed. The preview includes a short hint and a different screen reader description for each state. In the beta, I’ll ask players what they expect **before** they tap.
+
+<a id="engineering"></a>
+
+## 🛠️ Under the hood
+
+![System overview. The Next.js, React and TypeScript app uses sample data in the preview. Supabase Auth and PostgreSQL integration is in progress.](assets/architecture.svg)
+
+### 🎾 Two players tap at once. Who gets the last spot?
+
+Both players can see an open spot at the same time. In an isolated PostgreSQL test, two connections competed for the last spot. Only one request got it. The check that matters is the final roster — four players, with no duplicate bookings.
+
+### 🔒 What if the game is invite-only?
+
+A player drops out of an invite-only game. The other three can still play, and only the host can invite a replacement. Even a seat count could give the game away. My next privacy check is to verify that an uninvited member gets no trace of the game in map results, inbox items, or counts returned by the server.
+
+<a id="tests"></a>
+
+## 🧪 Preview test results
+
+| 🟢 Node.js | 🟢 Playwright | 🟢 Post-merge check |
+| :---: | :---: | :---: |
+| **683 / 683** | **55 / 55** | **147 / 147** |
+| Automated tests passed | Selected browser scenarios passed | Source files matched |
+
+These results cover the December 2026 **Windows preview with sample data**. The first browser run passed 54 scenarios. A mobile navigation check timed out, then passed on unchanged code. The cause of the timeout is still unknown. All 147 files on the private main branch matched the tested package. I accepted this revision on automated evidence and skipped a separate hands-on walkthrough for it.
+
+**Development integration** — A Windows connection check reached the database server over TLS. That check stopped before login. End-to-end sign-in, club permissions, and hands-on testing with the connected app are still open.
+
+<a id="beta"></a>
+
+## 🌱 From preview to first serve
+
+| Stage | Milestone | Progress |
+| --- | --- | --- |
+| 🎾 V1 | Built the original app. V2 starts fresh, with no automatic transfer of member accounts or activity. | ✅ Complete |
+| 🧩 V2 preview | Brought planning, invitations, and session management together with sample data. | ✅ Tested |
+| 🔧 Development database | Connect the core flows and check permissions across club roles. | 🟡 In progress |
+| 👥 Closed beta | Invite a small group of local players to organize real games. | 🗓️ Jan–Feb 2027 target |
+| 🌷 Wider launch | Open up to more Vancouver players if the core checks pass and groups can organize games independently. | 🗓️ Mar 2027 target |
+
+### 💬 Three questions for my first players
+
+- **Before the game** — Can you tell if you’ve actually got a spot?
+- **While planning** — Can your group settle on a time and court without switching back to chat?
+- **After the game** — Would you come back to organize the next one?
+
+The moment I’m looking forward to most is seeing someone start the next game without a reminder from me. 🐶
+
+[↑ Back to the top](#top)
