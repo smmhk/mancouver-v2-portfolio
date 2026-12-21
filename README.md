@@ -14,13 +14,39 @@ A tennis club app for Vancouver friends. It starts with a familiar question: *�
 > **🔐 About this repository**  
 > This portfolio walks through the product and the engineering decisions behind it. I keep the app code, migrations, pull requests, and test logs in a separate private repository.
 
-[🤖 AI-enabled development](#ai-development) · [🎾 Game walkthrough](#saturday) · [🛠️ Under the hood](#engineering) · [🧪 Test results](#tests) · [🌱 Beta plans](#beta)
+[🔄 V1 to V2](#v1-lessons) · [🤖 AI-enabled development](#ai-development) · [🎾 Game walkthrough](#saturday) · [🛠️ Under the hood](#engineering) · [🧪 Test results](#tests) · [🌱 Beta plans](#beta)
 
 ## 👋 Why I built it
 
 I play tennis in Vancouver. If you’ve ever scrolled back through a group chat to figure out whether “sounds good!” meant *maybe* or *count me in*, you know the problem.
 
 For someone new to the group, even asking “Is there room for me?” can feel awkward. I want players to see an open spot and feel welcome to take it.
+
+<a id="v1-lessons"></a>
+
+## 🎾 What I Learned from V1
+
+I built V1 because I thought a shared place to post tennis sessions would make it easier for friends to play together.
+
+After about six months of using it with friends, I noticed a pattern. We’d figure out who could play, pick a time, and agree on a court in our group chat. Only then would we post the game in Mancouver and hope someone else would join.
+
+My friends seemed to use the app less often than I’d expected. By the time we opened it, we’d already done most of the work.
+
+> **The biggest lesson I learned**  
+> Making it easier to share a plan doesn’t necessarily make it easier to make one.
+
+### 🔄 From V1 to V2
+
+I’m building V2 around an earlier moment in the conversation — *“I’m free Saturday morning. Who’s in?”*
+
+| | V1 | V2 preview |
+| --- | --- | --- |
+| **Starting point** | A game we’d already planned | A time someone’s free to play |
+| **Finding players** | Post a game and wait for others to join | Check **Who’s Free?** and suggest a game |
+| **Coordination** | Settle on a time and court in a group chat | Discuss options and vote in the app |
+| **Joining** | Take a spot in a posted game | Express interest first, then claim a spot once the game is confirmed |
+| **Getting involved** | Check for open spots | Start a plan or help shape one |
+| **Product focus** | Sharing plans | Making plans together |
 
 <a id="ai-development"></a>
 
