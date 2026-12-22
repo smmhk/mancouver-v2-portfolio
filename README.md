@@ -11,6 +11,11 @@ A tennis club app for Vancouver friends. It starts with a familiar question: *�
 📍 Vancouver, BC · 🌱 Pre-beta · 🗓️ December 21, 2026  
 **Designed by Me, Built with AI.** — [Mandy Shin](https://github.com/smmhk)
 
+> **🎾 [Try the live demo](https://mancouver-v2-demo.vercel.app/)** · No sign-up needed  
+> Play as Sam in a fictional Vancouver tennis club. Choose **Plan a game** to invite friends and vote on a time and court, or **Join a game** to take the last spot in doubles.
+>
+> The demo uses **synthetic data** and simulated replies. It runs entirely in your browser, separate from the development database. No invitations are sent. Refresh the page to start over.
+
 > **🔐 About this repository**  
 > This portfolio walks through the product and the engineering decisions behind it. I keep the app code, migrations, pull requests, and test logs in a separate private repository.
 
@@ -130,6 +135,7 @@ These results cover the December 2026 **Windows preview with sample data**. The 
 | --- | --- | --- |
 | 🎾 V1 | Built the original app. V2 starts fresh, with no automatic transfer of member accounts or activity. | ✅ Complete |
 | 🧩 V2 preview | Brought planning, invitations, and session management together with sample data. | ✅ Tested |
+| 🎮 Public demo | Try the planning, invitation, and waitlist flows with synthetic data. | [🟢 Live](https://mancouver-v2-demo.vercel.app/) |
 | 🔧 Development database | Connect the core flows and check permissions across club roles. | 🟡 In progress |
 | 👥 Closed beta | Invite a small group of local players to organize real games. | 🗓️ Jan–Feb 2027 target |
 | 🌷 Wider launch | Open up to more Vancouver players if the core checks pass and groups can organize games independently. | 🗓️ Mar 2027 target |
