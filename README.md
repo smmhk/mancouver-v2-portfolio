@@ -6,19 +6,19 @@
 
 **Less Coordination. More Connection. More Tennis.**
 
-Three friends are free on Saturday morning. Who can join them for doubles? I’m building Mancouver to help Vancouver tennis players work that out without scrolling back through a group chat.
+Three friends are free on Monday evening. Who can join them for doubles? I’m building Mancouver to help Vancouver tennis players work that out without scrolling back through a group chat.
 
-📍 Vancouver, BC · Pre-beta · Updated December 26, 2026  
+📍 Vancouver, BC · Pre-beta · Updated December 28, 2026  
 **Designed by Me, Built with AI.** — [Mandy Shin](https://github.com/smmhk)
 
 > **🎾 [Try the public demo](https://mancouver-v2-demo.vercel.app/)** · No sign-up needed  
-> Try planning a game or joining a doubles match. The demo uses fictional players and simulated replies. No invitations go to real people.
+> Start with **Who’s Free?**, suggest a time, and see a confirmed match turn into a game ticket. The players and replies are fictional. No real invitations are sent.
 
-**What’s new in development** · I tested what happens when a host leaves, someone brings guests, or a private game has an open seat. In the latest isolated Windows run, all eight test accounts saw the same data after a restart as they had before it, with different views for different permissions. [See how I checked this](#engineering).
+I’ve selected **12 interactive features and 12 read-only examples** for this public demo. It runs in your browser without a live database. For a closer look at additional workflows and the design decisions behind them, you can request a **walkthrough of the private demo**. I review requests individually and can arrange a screen share.
 
-This public repository documents my product decisions and engineering work. The demo shows selected flows. I keep the application source, database migrations, and test logs in a private development repository.
+This public repository documents my product decisions and engineering work. I keep the application source, database migrations, and test logs in a private development repository.
 
-[Why V2](#v1-lessons) · [Game walkthrough](#saturday) · [Engineering](#engineering) · [AI-assisted development](#ai-development) · [Test results](#tests) · [Next steps](#beta)
+[Why V2](#v1-lessons) · [Try a game](#saturday) · [Engineering](#engineering) · [AI-assisted development](#ai-development) · [Test results](#tests) · [Next steps](#beta)
 
 ## 👋 Why I built it
 
@@ -41,54 +41,42 @@ My friends seemed to use the app less often than I’d expected. By the time we 
 
 ### 🔄 From V1 to V2
 
-I’m building V2 around an earlier moment in the conversation — *“I’m free Saturday morning. Who’s in?”*
-
-| | V1 | V2 design |
-| --- | --- | --- |
-| **Starting point** | A game we’d already planned | A time someone’s free to play |
-| **Finding players** | Post a game and wait for others to join | Check **Who’s Free?** and suggest a game |
-| **Coordination** | Settle on a time and court in a group chat | Discuss options and vote in the app |
-| **Joining** | Take a spot in a posted game | Express interest first, then claim a spot once the game is confirmed |
-| **Getting involved** | Check for open spots | Start a plan or help shape one |
-| **Product focus** | Sharing plans | Making plans together |
+In V1, the first step was to post a game. In V2, a player can start with something as simple as “I’m free on Monday. Who’s in?”
 
 <a id="saturday"></a>
 
-## ☀️ A Saturday doubles game
+## 🎾 Try a game in the public demo
 
-| What happens | What the app needs to keep straight |
-| --- | --- |
-| **Who’s Free?** Two people have Saturday morning in common. | Show the overlap while keeping the rest of each schedule private. |
-| **I’m down.** A friend is interested. | A reply helps the group plan. A vote alone doesn’t reserve a seat. |
-| **The organizer confirms.** The group agrees on a court and time. | Count players and guests against capacity. Confirming a game in Mancouver doesn’t book a court. |
-| **Someone drops out.** Another player wants the spot. | Check the waitlist and who can see the game before offering the seat. |
-| **Run It Back.** The group wants to play again. | Start a fresh invitation so everyone can decide again. |
+| Step | What to try | What you’ll see |
+| --- | --- | --- |
+| 1 | Open **Weekly hours**, pick a duration, and select **Save hours**. | Your saved availability in Vancouver time. |
+| 2 | Return to **Home** and choose **Who’s Free?** | A sample match at Clark Park. The demo uses a fixed time so you can try it with any saved schedule. |
+| 3 | Select **Suggest this time** → **I’m down** → **Confirm game**. | A confirmed match in **My Upcoming**. |
+| 4 | Open **View ticket** and select **Run It Back**. | A match ticket and a proposal to play again. |
+
+Curious about the rest of the club? Try **Count me in** in the **Lounge**. Open **Explore** for read-only examples such as a chat message, a vote result, and a weather update. Select **Reset demo** to start over.
 
 <a id="engineering"></a>
 
 ## 🛠️ Under the hood
 
-![System overview. The Next.js, React and TypeScript app uses sample data in the preview. Supabase Auth and PostgreSQL integration is in progress.](assets/architecture.svg)
+The public demo is a standalone HTML file. The diagram below shows the application I’m developing separately. The engineering tests in this section ran in isolated environments.
 
-### 🎾 Two players tap at once. Who gets the last spot?
+![Development architecture showing the Next.js, React and TypeScript app, a sample-data preview, and Supabase Auth and PostgreSQL integration in progress.](assets/architecture.svg)
 
-Both players can see an open spot at the same time. In an isolated PostgreSQL test, two connections competed for the last spot. Only one request got it. The check that matters is the final roster — four players, with no duplicate seats.
+### What happens when two people tap at once?
 
-### 🔒 Can a club owner see a private match?
+In an isolated PostgreSQL test, two connections competed for the last available spot. Only one request succeeded. I checked the final roster to confirm there were no duplicate entries.
 
-I separated the person who manages the club from the person who hosts a game. A club owner can review membership applications. That alone shouldn’t let them read a private match.
+### Does each player see the right data after a restart?
 
-In one test, the club owner, an uninvited player, an applicant and a suspended member each requested the same private game. Each request returned HTTP 404, so the response status didn’t reveal that the game existed. I also tested a handoff between hosts, guest responsibility, and what a newly invited player could read in chat.
+I used Playwright to open eight browser contexts against a Node.js test service and a disposable PostgreSQL database. I compared each account’s view with its own saved snapshot after restarting the service and browser. All eight matched.
 
-### 🔁 Does everyone see the right data after a restart?
+The test also covered row-level security and rejected stale updates. This scenario processed writes one at a time, so I tested concurrent requests separately.
 
-I used Playwright to open eight browser contexts against a Node.js test service and a disposable PostgreSQL database. The service checked permissions and filtered fields for each player. PostgreSQL enforced row-level security on ten tables in the isolated test schema.
+### How do you test a decision that depends on changing data?
 
-After restarting the service and browser, I compared each account’s view with its own earlier snapshot. All eight matched. The test also rejected stale writes and an old session after a membership change. This scenario serialized writes. The separate last-seat test above covered competing requests.
-
-### 🌧️ What if the forecast changes?
-
-A simulated Vancouver clock let me test the rain rule an hour before play. I checked forecasts on either side of the 80% threshold and included indoor games and outdated forecasts. In the four-game example, two games were cancelled and two stayed on. The test used synthetic forecasts and simulated notification delivery.
+I used a simulated clock and synthetic forecasts to test boundary values and stale inputs. I checked the outcomes using simulated notification delivery.
 
 <a id="ai-development"></a>
 
@@ -98,7 +86,7 @@ With V2, I made AI part of the development process from the first design questio
 
 | Stage | How we work |
 | --- | --- |
-| Product design | I define the player experience. I ask ChatGPT to challenge assumptions, like who should see an open spot in a private game. |
+| Product design | I decide what a player should be able to do and ask ChatGPT to challenge my assumptions with edge cases. |
 | Implementation | Codex turns an approved flow into UI, server code, and tests. Database changes require a separate decision. |
 | Independent review | I ask a separate AI reviewer to look for ways the implementation could break, then check the findings against code or a reproducible example. |
 | Automated testing | I run the Windows checks. Node.js tests cover business rules, Playwright exercises player interactions, and isolated PostgreSQL tests cover competing requests. |
@@ -108,13 +96,13 @@ With V2, I made AI part of the development process from the first design questio
 
 ### Case study · A disappearing draft after 681 passing tests
 
-**The problem.** Imagine typing “Anyone up for doubles?” in the Tennis Lounge. Another player posts first. Your note is now based on an older version of the discussion, so the app rejects it. In the AI-assisted preview, the form cleared your text before it knew whether the save had succeeded.
+**The problem.** In a development preview, a player could write a message, press Save, and lose the text if the server rejected an outdated edit. The editor cleared the text before the save succeeded.
 
-**How we found it.** All 681 Node.js tests and 43 selected browser scenarios had passed in R5.1. An independent AI reviewer reproduced the rejected write in the test model. Reading the UI code revealed why the player could lose the draft. We held the merge.
+**How we found it.** All 681 Node.js tests and 43 selected browser scenarios had passed in R5.1. An independent AI reviewer reproduced the rejected write in the test model. Reading the UI code revealed why the player could lose the draft.
 
-**What changed.** In R5.2, the editor keeps the draft available to the same authorized player after a rejected save. The player can review the text and retry against the latest discussion. Losing access clears the view.
+**What changed.** I held the merge while we updated the editor to preserve the draft after a rejected save.
 
-**How we verified it.** The reviewer repeated the conflict in the sample-data preview. The outdated write was rejected, the draft survived, and a manual retry created exactly one post. After I approved the merge, a comparison confirmed that all 147 source files matched the tested Windows package.
+**How we verified it.** A separate reviewer reproduced the same conflict. The draft survived, and a manual retry created exactly one post. After I approved the merge, we confirmed that all 147 source files matched the tested Windows package.
 
 **A second failure mode.** A save can succeed even when the browser misses the response. I added an isolated test that uses the original request ID to check whether the server recorded the write. I still need to verify retry behaviour with the connected app.
 
@@ -124,20 +112,22 @@ With V2, I made AI part of the development process from the first design questio
 
 | Scope | Evidence | Limit |
 | --- | --- | --- |
-| Earlier sample-data preview (R5.2) | 683 Node.js tests, 55 selected browser scenarios and 147 matching source files | One mobile check timed out and passed on retry with unchanged code. I accepted this revision on automated evidence. |
-| December 26 isolated Windows run | Eight account views matched after restart. Access checks and database rollbacks passed. | Synthetic accounts, a temporary database and simulated delivery. No external messages were sent. |
-| Usability testing | A test-only tool records clicks, focused time and whether the proposal button appeared on screen. | I still need to observe real players using the app. |
+| [Public demo](https://mancouver-v2-demo.vercel.app/) · Dec 28 | **102/102 Playwright checks passed** in Edge on Windows, 51 on desktop and 51 with mobile emulation. All six page loads matched the approved HTML by SHA-256. | Anonymous sessions with fictional data. |
+| iPhone Safari · Dec 28 | I completed **8/8 acceptance scenarios** on a physical iPhone, including time selection, match confirmation, and reset. | My own usability review. Testing with local players is still ahead. |
+| Release checks · Dec 28 | The public URL stayed the same. Anonymous requests to protected deployments reached Vercel sign-in. | External account approval and revocation remain untested. |
+| Earlier development preview | 683 Node.js tests, 55 selected browser scenarios, and 147 matching source files. | One mobile check timed out and passed on retry with unchanged code. |
+| Isolated Windows run · Dec 26 | Eight account views matched after restart. Access checks and database rollbacks passed. | Synthetic accounts, a temporary database, and simulated delivery. |
 
 <a id="beta"></a>
 
 ## 🌱 What’s next
 
-I’m working toward an English demo covering 41 product scenarios. I’m checking the connected development app separately, including sign-in, club permissions and the full path from a member’s proposal to a confirmed game. A closed beta with local players will follow once those checks and a hands-on review are complete. V2 starts fresh, with no automatic transfer of V1 accounts or activity.
+Before a closed beta, I’ll verify the end-to-end experience in the connected development app. Then I want to watch local players try it and see where they hesitate.
 
 ### 💬 Three questions for my first players
 
-- **Before the game** — Can you tell if you’ve actually got a spot?
-- **While planning** — Can your group settle on a time and court without switching back to chat?
+- **Before the game** — Can you tell when your match is confirmed?
+- **While planning** — Where do you still feel the need to switch back to group chat?
 - **After the game** — Would you come back to organize the next one?
 
 The moment I’m looking forward to most is seeing someone start the next game without a reminder from me. 🐶
